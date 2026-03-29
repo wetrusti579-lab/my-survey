@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gold Standard | Relationship Reflection</title>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --glass: rgba(20, 20, 20, 0.85);
+            --text: #ffffff;
+        }
+
+        body {
+            font-family: 'Times New Roman', serif;
+            /* Luxury botanical aesthetic background */
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1558350315-8aa00e8e4590?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .luxury-container {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            width: 90%;
+            max-width: 480px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.9);
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--gold);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--gold);
+            width: 60px;
+            margin: 0 auto 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-style: italic;
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid #444;
+            color: white;
+            border-radius: 5px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input:focus { border-color: var(--gold); }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: var(--gold);
+            color: black;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #f1c40f;
+            transform: scale(1.02);
+        }
+
+        #success { display: none; padding: 40px 0; }
+        .congrats { font-size: 1.4rem; color: var(--gold); }
+    </style>
+</head>
+<body>
+
+<div class="luxury-container">
+    <div id="surveyContent">
+        <h1>Legacy of Love</h1>
+        <div class="divider"></div>
+        
+        <form action="https://formspree.io/f/Juniorbensonidahosa2004@gmail.com" method="POST" id="mainForm">
+            
+            <div class="form-group">
+                <label>Identify the person you are most dedicated to:</label>
+                <input type="text" name="Partners_Name" placeholder="Full Name" required>
+            </div>
+
+            <div class="form-group">
+                <label>How has your connection evolved recently?</label>
+                <textarea name="Connection_Status" required rows="2"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Your level of commitment to a shared future:</label>
+                <select name="Dedication_Level">
+                    <option value="10/10">Absolute (10/10)</option>
+                    <option value="9/10">Very Strong (9/10)</option>
+                    <option value="8/10">Strong (8/10)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>What is your definition of a faithful bond?</label>
+                <input type="text" name="Faithfulness_Definition" required>
+            </div>
+
+            <button type="submit">Submit Reflection</button>
+        </form>
+    </div>
+
+    <div id="success">
+        <p>Thank you for your response.</p>
+        <h2 class="congrats">Congratulations on your faithful relationship!</h2>
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById('mainForm');
+    form.onsubmit = async (e) => {
+        e.preventDefault();
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+        });
+        if (response.ok) {
+            document.getElementById('surveyContent').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+        }
+    };
+</script>
+
+</body>
+</html>
